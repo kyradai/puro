@@ -44,15 +44,15 @@
         </div>
         <div class="section-heading"><div><p class="eyebrow" data-i18n="atAGlance">RESUMEN</p><h2 data-i18n="yourHome">Tu hogar</h2></div><button class="text-btn" data-go="devices" data-i18n="viewAll">Ver todos</button></div>
         <div class="stats-grid">
-          <article class="stat-card panel"><span class="stat-icon">▦</span><p data-i18n="devices">Dispositivos</p><strong id="deviceCount">2</strong><small data-i18n="demoConnected">2 de ejemplo</small></article>
-          <article class="stat-card panel"><span class="stat-icon">▣</span><p data-i18n="services">Servicios</p><strong id="serviceCount">3</strong><small data-i18n="savedLocally">Guardados localmente</small></article>
+          <article class="stat-card panel"><span class="stat-icon">▦</span><p data-i18n="devices">Dispositivos</p><strong id="deviceCount">0</strong><small data-i18n="demoConnected">Dispositivos locales</small></article>
+          <article class="stat-card panel"><span class="stat-icon">▣</span><p data-i18n="services">Servicios</p><strong id="serviceCount">0</strong><small data-i18n="savedLocally">Guardados localmente</small></article>
           <article class="stat-card panel"><span class="stat-icon">⌁</span><p data-i18n="localBridge">Puente local</p><strong id="bridgeStatus" class="status-text" data-i18n="notConfigured">Sin configurar</strong><small data-i18n="optional">Opcional</small></article>
         </div>
         <div class="section-heading"><div><p class="eyebrow" data-i18n="quickAccess">ACCESO RÁPIDO</p><h2 data-i18n="yourServices">Tus servicios</h2></div><button class="text-btn" data-go="services" data-i18n="manage">Gestionar</button></div>
         <div class="service-grid" id="homeServices"></div>
       </section>
       <section class="view" id="view-devices">
-        <div class="section-heading"><div><p class="eyebrow" data-i18n="connectedHome">CASA CONECTADA</p><h2 data-i18n="devices">Dispositivos</h2><p class="muted" data-i18n="deviceNote">Controles de demostración; la integración real depende del modelo y del servicio.</p></div><button class="primary-btn" id="addDevice" data-i18n="addDevice">＋ Añadir</button></div>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="connectedHome">CASA CONECTADA</p><h2 data-i18n="devices">Dispositivos</h2><p class="muted" data-i18n="deviceNote">Añade dispositivos desde tu puente local para controlarlos en tu red.</p></div><button class="primary-btn" id="addDevice" data-i18n="addDevice">＋ Añadir</button></div>
         <div class="device-grid" id="deviceGrid"></div>
       </section>
       <section class="view" id="view-services">
@@ -68,7 +68,7 @@
           <article class="panel settings-card"><h3 data-i18n="data">Datos</h3><p class="small-note" data-i18n="dataNote">Ajustes y tarjetas se guardan en este navegador (IndexedDB/localStorage); no se sincronizan automáticamente.</p><button class="secondary-btn" id="exportData" data-i18n="export">Exportar configuración</button><button class="secondary-btn danger-btn" id="resetData" data-i18n="reset">Restablecer datos</button></article>
         </div>
       </section>
-      <footer><span>Puro · <span data-i18n="prototype">Prototipo inicial</span></span><span id="clock"></span></footer>
+      <footer><span>Puro · <span data-i18n="prototype">Local-first</span></span><span id="clock"></span></footer>
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
