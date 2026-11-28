@@ -12,3 +12,11 @@ body{background:radial-gradient(ellipse at 75% -10%,#e8dfd1 0,transparent 46%),v
 .stat-icon,.service-logo{background:#eee6d9;color:#78836a}.stat-card small{color:#8a8b7e}.service-open{border-color:#d8cdbd;color:#6d795f;background:#f4eee4}
 .device-status{color:#71856b}.settings-card input:not([type=checkbox]),.settings-card select,dialog input{border-color:#d8cdbd;background:#fffdf8;color:#383b32}.check-row{color:#55594d}.check-row input{accent-color:#78836a}.small-note{color:#77796d}
 .danger-btn{color:#a65f56}footer{color:#969487}.toast{background:#78836a;color:#fffaf2}dialog{background:#fffaf2;color:#383b32;border-color:#ded4c5;box-shadow:0 25px 80px #493f2c30}dialog::backdrop{background:#514b3d66;backdrop-filter:blur(3px)}dialog label{color:#77796d}.icon-btn{border-color:#ded4c5;background:#eee6d9;color:#383b32}.avatar{border-color:#c9c0b1;background:#78836a;color:#fffaf2}
+
+/* Weather: quiet PhoneBox-inspired tile, with monochrome Lucide line icons */
+.weather-card{align-items:center;min-height:220px;border-radius:24px;background:linear-gradient(135deg,#eee5d6 0%,#f7f1e7 100%);border-color:#e4dacb;box-shadow:0 10px 28px #6558420b}
+.weather-card h2{font-size:clamp(54px,7vw,72px);font-weight:600;letter-spacing:-3px;margin:12px 0 2px}
+.weather-art{display:grid;place-items:center;width:clamp(82px,13vw,132px);height:clamp(82px,13vw,132px);margin:0 8px 0 18px;color:#8b927c;opacity:1;filter:none}
+.weather-art svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.45}
+.weather-card .text-btn{margin-top:8px;color:#68765d}
+@media(max-width:650px){.weather-card{min-height:205px}.weather-art{width:88px;height:88px;margin:0 2px 0 12px}.weather-card h2{font-size:54px}}
