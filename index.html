@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111923">
+  <meta name="description" content="Puro — tu panel inteligente para casa y servicios.">
+  <title>Puro — Home</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232A3B4C'/%3E%3Cpath d='M25 50 50 27 75 50v25H25z' fill='none' stroke='%23e9f2f8' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Puro inicio"><span class="brand-mark">P</span><span>Puro</span></a>
+      <nav aria-label="Principal">
+        <button class="nav-item active" data-view="home">⌂ <span data-i18n="navHome">Inicio</span></button>
+        <button class="nav-item" data-view="devices">▦ <span data-i18n="navDevices">Dispositivos</span></button>
+        <button class="nav-item" data-view="services">▣ <span data-i18n="navServices">Servicios</span></button>
+        <button class="nav-item" data-view="settings">⚙ <span data-i18n="navSettings">Ajustes</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span data-i18n="localFirst">Local-first · prototipo</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+        <div><p class="eyebrow" data-i18n="welcome">TU CASA, DE UN VISTAZO</p><h1 id="pageTitle" data-i18n="navHome">Inicio</h1></div>
+        <div class="top-actions"><span class="date-label" id="today"></span><button class="avatar" id="settingsShortcut" aria-label="Ajustes">P</button></div>
+      </header>
+      <section class="view active" id="view-home">
+        <div class="hero-row">
+          <article class="weather-card panel">
+            <div class="weather-copy"><p class="eyebrow" data-i18n="weather">EL TIEMPO</p><h2 id="weatherTemp">—°</h2><p id="weatherSummary" data-i18n="weatherLoading">Detectando ubicación…</p><p class="muted" id="weatherLocation"></p><button class="text-btn" id="refreshWeather" data-i18n="refresh">Actualizar</button></div>
+            <div class="weather-art" aria-hidden="true">☁</div>
+          </article>
+          <article class="voice-card panel">
+            <div class="voice-head"><div><p class="eyebrow" data-i18n="voiceAssistant">ASISTENTE DE VOZ</p><h2>Hey Puro</h2></div><span class="voice-state" id="voiceState" data-i18n="voiceOff">Desactivado</span></div>
+            <div class="voice-orb" id="voiceOrb"><span> P </span></div>
+            <p class="voice-hint" id="voiceHint" data-i18n="voiceHint">Activa el micrófono mientras Puro está abierto.</p>
+            <button class="primary-btn" id="voiceToggle" data-i18n="enableVoice">Activar micrófono</button>
+          </article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="atAGlance">RESUMEN</p><h2 data-i18n="yourHome">Tu hogar</h2></div><button class="text-btn" data-go="devices" data-i18n="viewAll">Ver todos</button></div>
+        <div class="stats-grid">
+          <article class="stat-card panel"><span class="stat-icon">▦</span><p data-i18n="devices">Dispositivos</p><strong id="deviceCount">2</strong><small data-i18n="demoConnected">2 de ejemplo</small></article>
+          <article class="stat-card panel"><span class="stat-icon">▣</span><p data-i18n="services">Servicios</p><strong id="serviceCount">3</strong><small data-i18n="savedLocally">Guardados localmente</small></article>
+          <article class="stat-card panel"><span class="stat-icon">⌁</span><p data-i18n="localBridge">Puente local</p><strong id="bridgeStatus" class="status-text" data-i18n="notConfigured">Sin configurar</strong><small data-i18n="optional">Opcional</small></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="quickAccess">ACCESO RÁPIDO</p><h2 data-i18n="yourServices">Tus servicios</h2></div><button class="text-btn" data-go="services" data-i18n="manage">Gestionar</button></div>
+        <div class="service-grid" id="homeServices"></div>
+      </section>
+      <section class="view" id="view-devices">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="connectedHome">CASA CONECTADA</p><h2 data-i18n="devices">Dispositivos</h2><p class="muted" data-i18n="deviceNote">Controles de demostración; la integración real depende del modelo y del servicio.</p></div><button class="primary-btn" id="addDevice" data-i18n="addDevice">＋ Añadir</button></div>
+        <div class="device-grid" id="deviceGrid"></div>
+      </section>
+      <section class="view" id="view-services">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="launchpad">LANZADOR</p><h2 data-i18n="services">Servicios</h2><p class="muted" data-i18n="servicesNote">Añade enlaces a tus aplicaciones y paneles.</p></div><button class="primary-btn" id="addService" data-i18n="addService">＋ Añadir servicio</button></div>
+        <div class="service-grid" id="serviceGrid"></div>
+      </section>
+      <section class="view" id="view-settings">
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="preferences">PREFERENCIAS</p><h2 data-i18n="navSettings">Ajustes</h2></div></div>
+        <div class="settings-grid">
+          <article class="panel settings-card"><h3 data-i18n="general">General</h3><label data-i18n="language">Idioma<select id="language"><option value="es">Español</option><option value="en">English</option><option value="it">Italiano</option></select></label><label class="check-row"><span data-i18n="autoLocation">Detectar ubicación automáticamente</span><input type="checkbox" id="autoLocation" checked></label><label class="check-row"><span data-i18n="reducedMotion">Reducir animaciones</span><input type="checkbox" id="reducedMotion"></label></article>
+          <article class="panel settings-card"><h3 data-i18n="voiceSettings">Voz</h3><label class="check-row"><span data-i18n="voiceEnabled">Permitir voz en esta sesión</span><input type="checkbox" id="voiceAllowed"></label><label class="check-row"><span data-i18n="registeredOnly">Solo voces registradas (experimental)</span><input type="checkbox" id="registeredOnly"></label><p class="small-note" data-i18n="voicePrivacy">La detección depende del navegador. Puro no registra ni almacena audio.</p></article>
+          <article class="panel settings-card"><h3 data-i18n="localConnection">Conexión local</h3><label data-i18n="bridgeUrl">URL del puente local<input id="bridgeUrl" type="url" placeholder="http://homeassistant.local:8123"></label><label data-i18n="bridgeToken">Token (solo en este navegador)<input id="bridgeToken" type="password" autocomplete="off" placeholder="No lo compartas"></label><button class="secondary-btn" id="testBridge" data-i18n="testConnection">Probar conexión</button><p class="small-note" id="bridgeMessage" data-i18n="bridgePrivacy">La conexión directa desde una web pública puede estar bloqueada por CORS. No pegues tokens en repositorios.</p><a href="./docs/local-bridge.html" class="text-btn" data-i18n="setupGuide">Guía de configuración →</a></article>
+          <article class="panel settings-card"><h3 data-i18n="data">Datos</h3><p class="small-note" data-i18n="dataNote">Ajustes y tarjetas se guardan en este navegador (IndexedDB/localStorage); no se sincronizan automáticamente.</p><button class="secondary-btn" id="exportData" data-i18n="export">Exportar configuración</button><button class="secondary-btn danger-btn" id="resetData" data-i18n="reset">Restablecer datos</button></article>
+        </div>
+      </section>
+      <footer><span>Puro · <span data-i18n="prototype">Prototipo inicial</span></span><span id="clock"></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="itemDialog"><form method="dialog" id="itemForm"><div class="dialog-head"><h2 id="dialogTitle">Añadir</h2><button class="icon-btn" value="cancel" aria-label="Cerrar">×</button></div><label id="fieldNameLabel">Nombre<input id="fieldName" required maxlength="60"></label><label id="fieldUrlLabel">URL<input id="fieldUrl" type="url" placeholder="https://…" required></label><div class="dialog-actions"><button class="secondary-btn" value="cancel" data-i18n="cancel">Cancelar</button><button class="primary-btn" id="saveItem" value="default" data-i18n="save">Guardar</button></div></form></dialog>
+  <script src="./app.js" defer></script>
+</body>
+</html>
