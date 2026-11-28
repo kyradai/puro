@@ -1,19 +1,24 @@
 # Puro
 
-Puro is a cross-platform, touch-first smart-home dashboard designed for browsers and installable PWAs.
+Puro is a touch-first smart-home dashboard for browsers and installable PWAs.
 
-## Current status
+## GitHub Pages deployment
 
-This repository is the initial static-web prototype. It works without a Raspberry Pi; local integrations are optional and documented in `docs/local-bridge.md`.
+The workflow in `.github/workflows/pages.yml` deploys the static site to GitHub Pages after pushes to `main`.
 
-## Run locally
+1. In GitHub, open **Settings → Pages**.
+2. Set the build/deployment source to **GitHub Actions**.
+3. Push to `main` or run **Deploy Puro to GitHub Pages** from the Actions tab.
+4. The project site is normally available at `https://kyradai.github.io/puro/`.
 
-Serve this directory over HTTP (for example, `python -m http.server 8080`) and open `http://localhost:8080`. Geolocation and microphone features require a secure context (HTTPS or localhost) and browser permission.
+## Local development
 
-## GitHub Pages
+Serve this directory over HTTP (for example, `python -m http.server 8080`) and open `http://localhost:8080`. Browser geolocation and microphone APIs require a secure context and permission.
 
-In GitHub, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. The site will be published at `https://kyradai.github.io/puro/` after deployment.
+## Local device control
 
-## Safety
+Puro connects directly to a Home Assistant instance on your local network. Configure its URL and a dedicated long-lived access token in **Settings → Local connection**, then choose **Connect and load entities**. Puro reads entity states and invokes Home Assistant services for supported entity domains.
 
-Do not put SmartThings, Home Assistant, or other private tokens in this public repository or frontend code. Use a trusted local bridge or a secure backend for authenticated integrations.
+This is a browser-to-local-network connection: CORS, mixed-content rules, network isolation, and Home Assistant configuration can prevent it from working from the public HTTPS site. No token is included in this repository or in exported settings. The token is stored in this browser's local storage and is accessible to JavaScript running on this site; use a dedicated token and revoke it when no longer needed. Do not expose Home Assistant directly to the Internet.
+
+See [the local bridge guide](docs/local-bridge.html) for setup and troubleshooting. A real Home Assistant instance is required to validate device control.
