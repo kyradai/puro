@@ -33,7 +33,7 @@
         <div class="hero-row">
           <article class="weather-card panel">
             <div class="weather-copy"><p class="eyebrow" data-i18n="weather">EL TIEMPO</p><h2 id="weatherTemp">—°</h2><p id="weatherSummary" data-i18n="weatherLoading">Detectando ubicación…</p><p class="muted" id="weatherLocation"></p><button class="text-btn" id="refreshWeather" data-i18n="refresh">Actualizar</button></div>
-            <div class="weather-art" aria-hidden="true">☁</div>
+            <div class="weather-art" id="weatherIcon" aria-hidden="true"><i data-lucide="cloud"></i></div>
           </article>
           <article class="voice-card panel">
             <div class="voice-head"><div><p class="eyebrow" data-i18n="voiceAssistant">ASISTENTE DE VOZ</p><h2>Hey Puro</h2></div><span class="voice-state" id="voiceState" data-i18n="voiceOff">Desactivado</span></div>
@@ -73,7 +73,7 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <dialog id="itemDialog"><form method="dialog" id="itemForm"><div class="dialog-head"><h2 id="dialogTitle">Añadir</h2><button class="icon-btn" value="cancel" aria-label="Cerrar">×</button></div><label id="fieldNameLabel">Nombre<input id="fieldName" required maxlength="60"></label><label id="fieldUrlLabel">URL<input id="fieldUrl" type="url" placeholder="https://…" required></label><div class="dialog-actions"><button class="secondary-btn" value="cancel" data-i18n="cancel">Cancelar</button><button class="primary-btn" id="saveItem" value="default" data-i18n="save">Guardar</button></div></form></dialog>
-  <script src="./app.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>\n  <script src="./app.js" defer></script>
   <script src="./setup.js" defer></script>
 </body>
 </html>
