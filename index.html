@@ -21,7 +21,7 @@
         <button class="nav-item" data-view="services">▣ <span data-i18n="navServices">Servicios</span></button>
         <button class="nav-item" data-view="settings">⚙ <span data-i18n="navSettings">Ajustes</span></button>
       </nav>
-      <div class="sidebar-bottom"><span class="status-dot"></span><span data-i18n="localFirst">Local-first · prototipo</span></div>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span data-i18n="localFirst">Local-first</span></div>
     </aside>
     <main class="main">
       <header class="topbar">
@@ -44,7 +44,7 @@
         </div>
         <div class="section-heading"><div><p class="eyebrow" data-i18n="atAGlance">RESUMEN</p><h2 data-i18n="yourHome">Tu hogar</h2></div><button class="text-btn" data-go="devices" data-i18n="viewAll">Ver todos</button></div>
         <div class="stats-grid">
-          <article class="stat-card panel"><span class="stat-icon">▦</span><p data-i18n="devices">Dispositivos</p><strong id="deviceCount">0</strong><small data-i18n="demoConnected">Dispositivos locales</small></article>
+          <article class="stat-card panel"><span class="stat-icon">▦</span><p data-i18n="devices">Dispositivos</p><strong id="deviceCount">0</strong><small data-i18n="demoConnected">Desde Home Assistant</small></article>
           <article class="stat-card panel"><span class="stat-icon">▣</span><p data-i18n="services">Servicios</p><strong id="serviceCount">0</strong><small data-i18n="savedLocally">Guardados localmente</small></article>
           <article class="stat-card panel"><span class="stat-icon">⌁</span><p data-i18n="localBridge">Puente local</p><strong id="bridgeStatus" class="status-text" data-i18n="notConfigured">Sin configurar</strong><small data-i18n="optional">Opcional</small></article>
         </div>
@@ -52,7 +52,7 @@
         <div class="service-grid" id="homeServices"></div>
       </section>
       <section class="view" id="view-devices">
-        <div class="section-heading"><div><p class="eyebrow" data-i18n="connectedHome">CASA CONECTADA</p><h2 data-i18n="devices">Dispositivos</h2><p class="muted" data-i18n="deviceNote">Añade dispositivos desde tu puente local para controlarlos en tu red.</p></div><button class="primary-btn" id="addDevice" data-i18n="addDevice">＋ Añadir</button></div>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="connectedHome">CASA CONECTADA</p><h2 data-i18n="devices">Dispositivos</h2><p class="muted" data-i18n="deviceNote">Entidades disponibles en tu puente local. Los controles se ejecutan en Home Assistant.</p></div><button class="primary-btn" id="addDevice" data-i18n="addDevice">＋ Añadir</button></div>
         <div class="device-grid" id="deviceGrid"></div>
       </section>
       <section class="view" id="view-services">
@@ -62,13 +62,13 @@
       <section class="view" id="view-settings">
         <div class="section-heading"><div><p class="eyebrow" data-i18n="preferences">PREFERENCIAS</p><h2 data-i18n="navSettings">Ajustes</h2></div></div>
         <div class="settings-grid">
-          <article class="panel settings-card"><h3 data-i18n="general">General</h3><label><span data-i18n="language">Idioma</span><select id="language"><option value="es">Español</option><option value="en">English</option><option value="it">Italiano</option></select></label><label class="check-row"><span data-i18n="autoLocation">Detectar ubicación automáticamente</span><input type="checkbox" id="autoLocation" checked></label><label class="check-row"><span data-i18n="reducedMotion">Reducir animaciones</span><input type="checkbox" id="reducedMotion"></label></article>
+          <article class="panel settings-card"><h3 data-i18n="general">General</h3><label><span data-i18n="language">Idioma</span><select id="language"><option value="es">Español</option><option value="en">English</option><option value="it">Italiano</option></select></label><label class="check-row"><span data-i18n="autoLocation">Permitir ubicación al consultar el tiempo</span><input type="checkbox" id="autoLocation"></label><label class="check-row"><span data-i18n="reducedMotion">Reducir animaciones</span><input type="checkbox" id="reducedMotion"></label></article>
           <article class="panel settings-card"><h3 data-i18n="voiceSettings">Voz</h3><label class="check-row"><span data-i18n="voiceEnabled">Permitir voz en esta sesión</span><input type="checkbox" id="voiceAllowed"></label><label class="check-row"><span data-i18n="registeredOnly">Solo voces registradas (experimental)</span><input type="checkbox" id="registeredOnly"></label><p class="small-note" data-i18n="voicePrivacy">La detección depende del navegador. Puro no registra ni almacena audio.</p></article>
-          <article class="panel settings-card"><h3 data-i18n="localConnection">Conexión local</h3><label><span data-i18n="bridgeUrl">URL del puente local</span><input id="bridgeUrl" type="url" placeholder="http://homeassistant.local:8123"></label><label><span data-i18n="bridgeToken">Token (solo en este navegador)</span><input id="bridgeToken" type="password" autocomplete="off" placeholder="No lo compartas"></label><button class="secondary-btn" id="testBridge" data-i18n="testConnection">Probar conexión</button><p class="small-note" id="bridgeMessage" data-i18n="bridgePrivacy">La conexión directa desde una web pública puede estar bloqueada por CORS. No pegues tokens en repositorios.</p><a href="./docs/local-bridge.html" class="text-btn" data-i18n="setupGuide">Guía de configuración →</a></article>
-          <article class="panel settings-card"><h3 data-i18n="data">Datos</h3><p class="small-note" data-i18n="dataNote">Ajustes y tarjetas se guardan en este navegador (IndexedDB/localStorage); no se sincronizan automáticamente.</p><button class="secondary-btn" id="exportData" data-i18n="export">Exportar configuración</button><button class="secondary-btn danger-btn" id="resetData" data-i18n="reset">Restablecer datos</button></article>
+          <article class="panel settings-card"><h3 data-i18n="localConnection">Conexión local</h3><label><span data-i18n="bridgeUrl">URL del puente local</span><input id="bridgeUrl" type="url" placeholder="http://homeassistant.local:8123"></label><label><span data-i18n="bridgeToken">Token de acceso (solo en este navegador)</span><input id="bridgeToken" type="password" autocomplete="off" placeholder="No lo compartas"></label><button class="secondary-btn" id="testBridge" data-i18n="testConnection">Conectar y cargar entidades</button><p class="small-note" id="bridgeMessage" data-i18n="bridgePrivacy">El navegador puede bloquear la conexión por CORS o HTTPS. El token se guarda en este navegador; no lo compartas.</p><a href="./docs/local-bridge.html" class="text-btn" data-i18n="setupGuide">Guía de configuración →</a></article>
+          <article class="panel settings-card"><h3 data-i18n="data">Datos</h3><p class="small-note" data-i18n="dataNote">La configuración se guarda en este navegador y no se sincroniza automáticamente. El token se excluye de la exportación.</p><button class="secondary-btn" id="exportData" data-i18n="export">Exportar configuración</button><button class="secondary-btn danger-btn" id="resetData" data-i18n="reset">Restablecer datos</button></article>
         </div>
       </section>
-      <footer><span>Puro · <span data-i18n="prototype">Local-first</span></span><span id="clock"></span></footer>
+      <footer><span>Puro · Local-first</span><span id="clock"></span></footer>
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
