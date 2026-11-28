@@ -1,0 +1,12 @@
+{
+  "name": "Puro — Smart Home Dashboard",
+  "short_name": "Puro",
+  "description": "Panel universal para tu hogar inteligente.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101720",
+  "theme_color": "#111923",
+  "orientation": "any",
+  "icons": []
+}
